@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyQuietSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --secondary: #EC4899;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .flowers-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0;
+            animation: floatFlower 8s ease-in-out infinite;
+        }
+
+        .flower::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+
+        @keyframes floatFlower {
+            0% {
+                transform: translateY(-50px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) translateX(30px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Setup Screen */
+        .setup-screen,
+        .login-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 60px 50px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .setup-screen.hidden,
+        .login-screen.hidden {
+            display: none;
+        }
+
+        .screen-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .screen-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .subtitle {
+            color: #6B7280;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--dark);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.8;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%);
+            box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #DC2626 100%);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            width: auto;
+            margin: 0;
+        }
+
+        /* Letter List */
+        .letter-list {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .letter-item {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .letter-item:hover {
+            transform: translateX(8px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .letter-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .letter-item-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .letter-item-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+
+        .letter-item-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6B7280;
+        }
+
+        .empty-state-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 48px;
+        }
+
+        .empty-state-text {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .empty-state-subtext {
+            font-size: 1rem;
+            color: #6B7280;
+        }
+
+        /* Letter Display */
+        .letter-display {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .letter-display.active {
+            display: block;
+            animation: slideIn 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flower-watermark {
+            position: absolute;
+            opacity: 0.04;
+            pointer-events: none;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .fw-1 { top: 50px; right: 50px; }
+        .fw-2 { bottom: 80px; left: 60px; }
+        .fw-3 { top: 40%; left: 5%; }
+        .fw-4 { top: 20%; right: 10%; }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .letter-title-display {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .letter-content {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            color: var(--dark);
+            margin-bottom: 60px;
+            position: relative;
+            min-height: 200px;
+            text-align: justify;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.8em;
+            text-indent: 40px;
+        }
+
+        .letter-content .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.3em;
+            background-color: var(--dark);
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .letter-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .letter-signature {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .letter-date {
+            font-size: 1rem;
+            color: #6B7280;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .letter-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 3500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            animation: slideUp 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .modal h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .modal-text {
+            text-align: center;
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .info-box-content {
+            color: #6B7280;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .info-box-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .info-box-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-box-label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .info-box-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            animation: slideInRight 0.4s ease;
+            min-width: 300px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .toast-icon.success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .toast-icon.error {
+            background: linear-gradient(135deg, var(--danger) 0%, #DC2626 100%);
+            color: white;
+        }
+
+        .toast-icon.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #D97706 100%);
+            color: white;
+        }
+
+        .toast-message {
+            color: var(--dark);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Flower Burst */
+        .flower-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+            z-index: 4999;
+        }
+
+        .burst-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: burstOut 1.2s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .letter-display,
+            .letter-list,
+            .setup-screen,
+            .login-screen {
+                padding: 30px 20px;
+            }
+
+            .letter-content {
+                font-size: 1.1rem;
+                line-height: 2;
+            }
+
+            .letter-title-display {
+                font-size: 2rem;
+            }
+
+            .toast {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+
+            .nav-bar {
+                text-align: center;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .letter-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .letter-actions {
+                justify-content: center;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            .modal-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flowers-bg" id="flowersBg"></div>
+
+    <div class="container">
+        <!-- Setup Screen (First Time) -->
+        <div class="setup-screen" id="setupScreen">
+            <div class="screen-header">
+                <div class="screen-icon">🔐</div>
+                <h1>Welcome To MyQuietSpace</h1>
+                <p class="subtitle">Set up your personal letters vault</p>
+            </div>
+            <div class="input-group">
+                <label>Create Your Password</label>
+                <input type="password" id="setupPassword" placeholder="Enter a secure password">
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="setupPasswordConfirm" placeholder="Re-enter your password">
+            </div>
+            <div class="input-group">
+                <label>Favorite Color (For Password Recovery)</label>
+                <input type="text" id="setupFavoriteColor" placeholder="Sky-Blue">
+            </div>
+            <button class="btn" onclick="completeSetup()">Continue</button>
+        </div>
+
+        <!-- Login Screen -->
+        <div class="login-screen hidden" id="loginScreen">
+            <div class="screen-header">
+                <div class="screen-icon">💌</div>
+                <h1>MyQuietSpace</h1>
+                <p class="subtitle">Enter Your Password To Unlock Your Lovely Letters!!</p>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button class="btn" onclick="login()">Unlock</button>
+            <button class="btn btn-outline" onclick="showResetPasswordModal()" style="margin-top: 15px;">Forgot Password?</button>
+        </div>
+
+        <!-- Main App -->
+        <div class="main-app" id="mainApp">
+            <!-- Navigation -->
+            <div class="nav-bar">
+                <div class="nav-title">MyQuietSpace</div>
+                <div class="nav-actions">
+                    <button class="btn btn-small" onclick="showNewLetterModal()">New Letter</button>
+                    <button class="btn btn-small btn-secondary" onclick="showResetPasswordModal()">Reset Password</button>
+                    <button class="btn btn-small btn-secondary" onclick="showLogoutWarning()">Logout</button>
+                    <button class="btn btn-small btn-secondary" onclick="lockApp()">Lock</button>
+                </div>
+            </div>
+
+            <!-- Letter List -->
+            <div class="letter-list" id="letterList">
+                <div id="lettersContainer"></div>
+            </div>
+
+            <!-- Letter Display -->
+            <div class="letter-display" id="letterDisplay">
+                <div class="flower-watermark fw-1">🎀</div>
+                <div class="flower-watermark fw-2">🌷</div>
+                <div class="flower-watermark fw-3">💕</div>
+                <div class="flower-watermark fw-4">🤍</div>
+                
+                <div class="letter-header">
+                    <div class="letter-title-display" id="letterTitleDisplay"></div>
+                </div>
+                
+                <div class="letter-content" id="letterContentDisplay"></div>
+                
+                <div class="letter-footer">
+                    <div class="letter-signature" id="letterSignature"></div>
+                    <div class="letter-date" id="letterDateDisplay"></div>
+                </div>
+
+                <div class="letter-actions">
+                    <button class="btn btn-small btn-secondary" onclick="closeLetterView()">Back to Letters</button>
+                    <button class="btn btn-small" onclick="editCurrentLetter()">Edit Letter</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteCurrentLetter()">Delete Letter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal" id="confirmModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon">✓</div>
+                    <h2>Confirm Your Details</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">Please verify your account details before continuing</p>
+                    <div class="info-box">
+                        <div class="info-box-item">
+                            <span class="info-box-label">Password:</span>
+                            <span class="info-box-value" id="confirmPassword">••••••••</span>
+                        </div>
+                        <div class="info-box-item">
+                            <span class="info-box-label">Favorite Color:</span>
+                            <span class="info-box-value" id="confirmColor">Blue</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn" onclick="confirmSetup()">Perfect, Continue</button>
+                    <button class="btn btn-outline" onclick="updateSetup()">Update Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New/Edit Letter Modal -->
+        <div class="modal" id="letterModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon">✍</div>
+                    <h2 id="modalTitle">Write New Letter</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>Letter Title</label>
+                        <input type="text" id="letterTitle" placeholder="Give your letter a beautiful name">
+                    </div>
+                    <div class="input-group">
+                        <label>From (Sender Name)</label>
+                        <input type="text" id="letterFrom" placeholder="Who wrote this letter?">
+                    </div>
+                    <div class="input-group">
+                        <label>Your Letter</label>
+                        <textarea id="letterText" placeholder="Pour your heart out here..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn" id="saveLetterBtn" onclick="saveLetter()">Save Letter</button>
+                    <button class="btn btn-outline" onclick="closeLetterModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal" id="deleteModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon" style="background: linear-gradient(135deg, var(--danger) 0%, #DC2626 100%);">⚠</div>
+                    <h2>Delete Letter?</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">
+                        Are you sure you want to delete this letter? This action cannot be undone and the letter will be permanently removed.
+                    </p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+                    <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Warning Modal -->
+        <div class="modal" id="logoutModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon" style="background: linear-gradient(135deg, var(--warning) 0%, #D97706 100%);">⚠</div>
+                    <h2>Logout Warning</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">
+                        <strong>Important:</strong> Logging out will permanently delete all your letters and account data. This action cannot be undone.
+                    </p>
+                    <p class="modal-text" style="margin-top: 15px; color: var(--danger); font-weight: 600;">
+                        Are you absolutely sure you want to logout?
+                    </p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-danger" onclick="confirmLogout()">Yes, Logout & Delete All</button>
+                    <button class="btn" onclick="closeLogoutModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reset Password Modal -->
+        <div class="modal" id="resetPasswordModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon">🔑</div>
+                    <h2>Reset Password</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">Answer your security question to reset your password</p>
+                    <div class="input-group">
+                        <label>What is your favorite color?</label>
+                        <input type="text" id="resetFavoriteColor" placeholder="Enter your favorite color">
+                    </div>
+                    <div class="input-group" id="newPasswordGroup" style="display: none;">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter your new password">
+                    </div>
+                    <div class="input-group" id="confirmNewPasswordGroup" style="display: none;">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmNewPassword" placeholder="Confirm your new password">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn" id="resetPasswordBtn" onclick="verifyResetAnswer()">Verify</button>
+                    <button class="btn btn-outline" onclick="closeResetPasswordModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <div class="toast-icon success" id="toastIcon">✓</div>
+            <div class="toast-message" id="toastMessage">Success!</div>
+        </div>
+
+        <!-- Flower Burst -->
+        <div class="flower-burst" id="flowerBurst"></div>
+    </div>
+
+    <script>
+        let currentPassword = '';
+        let letters = [];
+        let currentLetterId = null;
+        let editingLetterId = null;
+        let userAccount = null;
+        let resetVerified = false;
+
+        window.onload = function() {
+            createBackgroundFlowers();
+            checkExistingAccount();
+        };
+
+        function createBackgroundFlowers() {
+            const flowersBg = document.getElementById('flowersBg');
+            
+            function addFlower() {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.animationDuration = `${6 + Math.random() * 4}s`;
+                flower.style.animationDelay = `${Math.random() * 2}s`;
+                flowersBg.appendChild(flower);
+                
+                setTimeout(() => flower.remove(), 10000);
+            }
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => addFlower(), i * 500);
+            }
+            
+            setInterval(addFlower, 1500);
+        }
+
+        function createFlowerBurst() {
+            const burstContainer = document.getElementById('flowerBurst');
+            burstContainer.innerHTML = '';
+
+            const numParticles = 20;
+            const colors = ['#8B5CF6', '#EC4899', '#10B981', '#F59E0B'];
+
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('burst-particle');
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                const angle = (360 / numParticles) * i;
+                const distance = 100 + Math.random() * 100;
+                const tx = Math.cos(angle * Math.PI / 180) * distance;
+                const ty = Math.sin(angle * Math.PI / 180) * distance;
+
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+
+                burstContainer.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 1200);
+            }
+        }
+
+        function showToast(type, message) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            
+            icon.className = `toast-icon ${type}`;
+            
+            if (type === 'success') {
+                icon.textContent = '✓';
+            } else if (type === 'error') {
+                icon.textContent = '✕';
+            } else if (type === 'warning') {
+                icon.textContent = '⚠';
+            }
+            
+            document.getElementById('toastMessage').textContent = message;
+            
+            createFlowerBurst();
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3500);
+        }
+
+        function checkExistingAccount() {
+            const account = localStorage.getItem('userAccount');
+            if (account) {
+                userAccount = JSON.parse(account);
+                document.getElementById('setupScreen').classList.add('hidden');
+                document.getElementById('loginScreen').classList.remove('hidden');
+            }
+        }
+
+        function completeSetup() {
+            const password = document.getElementById('setupPassword').value.trim();
+            const confirmPassword = document.getElementById('setupPasswordConfirm').value.trim();
+            const favoriteColor = document.getElementById('setupFavoriteColor').value.trim();
+
+            if (!password) {
+                showToast('error', 'Please enter a password');
+                return;
+            }
+
+            if (password.length < 4) {
+                showToast('error', 'Password must be at least 4 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('error', 'Passwords do not match');
+                return;
+            }
+
+            if (!favoriteColor) {
+                showToast('error', 'Please enter your favorite color');
+                return;
+            }
+
+            // Show confirmation modal
+            document.getElementById('confirmPassword').textContent = '•'.repeat(password.length);
+            document.getElementById('confirmColor').textContent = favoriteColor;
+            document.getElementById('confirmModal').classList.add('active');
+            
+            createFlowerBurst();
+        }
+
+        function confirmSetup() {
+            const password = document.getElementById('setupPassword').value.trim();
+            const favoriteColor = document.getElementById('setupFavoriteColor').value.trim();
+
+            userAccount = {
+                password: btoa(password),
+                favoriteColor: favoriteColor.toLowerCase(),
+                createdAt: Date.now()
+            };
+
+            localStorage.setItem('userAccount', JSON.stringify(userAccount));
+            
+            document.getElementById('confirmModal').classList.remove('active');
+            showToast('success', 'Account created successfully!');
+            
+            setTimeout(() => {
+                currentPassword = password;
+                loadLetters();
+                document.getElementById('setupScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.add('active');
+            }, 1000);
+        }
+
+        function updateSetup() {
+            document.getElementById('confirmModal').classList.remove('active');
+            showToast('warning', 'Please update your details');
+        }
+
+        function login() {
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!password) {
+                showToast('error', 'Please enter your password');
+                return;
+            }
+
+            if (btoa(password) !== userAccount.password) {
+                showToast('error', 'Incorrect password');
+                document.getElementById('loginPassword').value = '';
+                return;
+            }
+
+            currentPassword = password;
+            loadLetters();
+            
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('active');
+            
+            showToast('success', 'Welcome back!');
+        }
+
+        function loadLetters() {
+            const storageKey = `letters_${userAccount.password}`;
+            const savedLetters = localStorage.getItem(storageKey);
+            
+            if (savedLetters) {
+                letters = JSON.parse(savedLetters);
+            } else {
+                letters = [];
+            }
+            
+            renderLetterList();
+        }
+
+        function saveLetters() {
+            const storageKey = `letters_${userAccount.password}`;
+            localStorage.setItem(storageKey, JSON.stringify(letters));
+        }
+
+        function renderLetterList() {
+            const container = document.getElementById('lettersContainer');
+            
+            if (letters.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✉</div>
+                        <div class="empty-state-text">No letters yet</div>
+                        <div class="empty-state-subtext">Start writing your first love letter</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = letters.map(letter => `
+                <div class="letter-item" onclick="viewLetter('${letter.id}')">
+                    <div class="letter-item-title">${letter.title}</div>
+                    <div class="letter-item-meta">
+                        <span>From: ${letter.from}</span>
+                        <span>${letter.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showNewLetterModal() {
+            editingLetterId = null;
+            document.getElementById('modalTitle').textContent = 'Write New Letter';
+            document.getElementById('letterTitle').value = '';
+            document.getElementById('letterFrom').value = '';
+            document.getElementById('letterText').value = '';
+            document.getElementById('letterModal').classList.add('active');
+            createFlowerBurst();
+        }
+
+        function editCurrentLetter() {
+            const letter = letters.find(l => l.id === currentLetterId);
+            if (!letter) return;
+
+            editingLetterId = letter.id;
+            document.getElementById('modalTitle').textContent = 'Edit Letter';
+            document.getElementById('letterTitle').value = letter.title;
+            document.getElementById('letterFrom').value = letter.from;
+            document.getElementById('letterText').value = letter.text;
+            document.getElementById('letterModal').classList.add('active');
+            createFlowerBurst();
+        }
+
+        function closeLetterModal() {
+            document.getElementById('letterModal').classList.remove('active');
+            editingLetterId = null;
+        }
+
+        function saveLetter() {
+            const title = document.getElementById('letterTitle').value.trim();
+            const from = document.getElementById('letterFrom').value.trim();
+            const text = document.getElementById('letterText').value.trim();
+
+            if (!title) {
+                showToast('error', 'Please enter a title');
+                return;
+            }
+
+            if (!from) {
+                showToast('error', 'Please enter sender name');
+                return;
+            }
+
+            if (!text) {
+                showToast('error', 'Please write your letter');
+                return;
+            }
+
+            const saveBtn = document.getElementById('saveLetterBtn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = 'Saving<span class="loading"></span>';
+
+            setTimeout(() => {
+                if (editingLetterId) {
+                    const index = letters.findIndex(l => l.id === editingLetterId);
+                    if (index !== -1) {
+                        letters[index] = {
+                            ...letters[index],
+                            title,
+                            from,
+                            text,
+                            date: new Date().toLocaleDateString('en-US', { 
+                                year: 'numeric', 
+                                month: 'long', 
+                                day: 'numeric' 
+                            })
+                        };
+                    }
+                    showToast('success', 'Letter updated successfully!');
+                } else {
+                    const newLetter = {
+                        id: 'letter_' + Date.now(),
+                        title,
+                        from,
+                        text,
+                        date: new Date().toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        }),
+                        timestamp: Date.now()
+                    };
+                    letters.unshift(newLetter);
+                    showToast('success', 'Letter saved successfully!');
+                }
+
+                saveLetters();
+                renderLetterList();
+                closeLetterModal();
+                
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }, 800);
+        }
+
+        function viewLetter(letterId) {
+            const letter = letters.find(l => l.id === letterId);
+            if (!letter) return;
+
+            currentLetterId = letterId;
+
+            document.getElementById('letterList').style.display = 'none';
+            document.getElementById('letterDisplay').classList.add('active');
+            
+            document.getElementById('letterTitleDisplay').textContent = letter.title;
+            document.getElementById('letterDateDisplay').textContent = letter.date;
+            document.getElementById('letterSignature').textContent = letter.from;
+
+            const contentDiv = document.getElementById('letterContentDisplay');
+            contentDiv.innerHTML = '';
+
+            const paragraphs = letter.text.split('\n').filter(p => p.trim());
+            typewriterEffect(contentDiv, paragraphs, 0);
+        }
+
+        function typewriterEffect(container, paragraphs, paragraphIndex) {
+            if (paragraphIndex >= paragraphs.length) return;
+
+            const p = document.createElement('p');
+            container.appendChild(p);
+
+            const text = paragraphs[paragraphIndex];
+            let charIndex = 0;
+
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            p.appendChild(cursor);
+
+            function typeChar() {
+                if (charIndex < text.length) {
+                    const char = text[charIndex];
+                    const span = document.createElement('span');
+                    span.textContent = char;
+                    
+                    p.insertBefore(span, cursor);
+                    
+                    charIndex++;
+                    
+                    // 36 characters per second = 1000ms / 36 = 27.78ms per character
+                    const speed = 27.78;
+                    setTimeout(typeChar, speed);
+                } else {
+                    cursor.remove();
+                    setTimeout(() => {
+                        typewriterEffect(container, paragraphs, paragraphIndex + 1);
+                    }, 300);
+                }
+            }
+
+            typeChar();
+        }
+
+        function closeLetterView() {
+            document.getElementById('letterDisplay').classList.remove('active');
+            document.getElementById('letterList').style.display = 'block';
+            currentLetterId = null;
+        }
+
+        function deleteCurrentLetter() {
+            if (!currentLetterId) return;
+            document.getElementById('deleteModal').classList.add('active');
+            createFlowerBurst();
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+
+        function confirmDelete() {
+            if (!currentLetterId) return;
+
+            letters = letters.filter(l => l.id !== currentLetterId);
+            saveLetters();
+            
+            closeDeleteModal();
+            closeLetterView();
+            renderLetterList();
+            
+            showToast('success', 'Letter deleted successfully');
+        }
+
+        function showLogoutWarning() {
+            document.getElementById('logoutModal').classList.add('active');
+            createFlowerBurst();
+        }
+
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('active');
+        }
+
+        function confirmLogout() {
+            // Delete all data
+            localStorage.clear();
+            
+            showToast('warning', 'All data has been deleted');
+            
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+
+        function lockApp() {
+            location.reload();
+        }
+
+        function showResetPasswordModal() {
+            resetVerified = false;
+            document.getElementById('resetFavoriteColor').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmNewPassword').value = '';
+            document.getElementById('newPasswordGroup').style.display = 'none';
+            document.getElementById('confirmNewPasswordGroup').style.display = 'none';
+            document.getElementById('resetPasswordBtn').textContent = 'Verify';
+            document.getElementById('resetPasswordBtn').onclick = verifyResetAnswer;
+            document.getElementById('resetPasswordModal').classList.add('active');
+            createFlowerBurst();
+        }
+
+        function closeResetPasswordModal() {
+            document.getElementById('resetPasswordModal').classList.remove('active');
+            resetVerified = false;
+        }
+
+        function verifyResetAnswer() {
+            const answer = document.getElementById('resetFavoriteColor').value.trim().toLowerCase();
+
+            if (!answer) {
+                showToast('error', 'Please enter your favorite color');
+                return;
+            }
+
+            if (answer !== userAccount.favoriteColor) {
+                showToast('error', 'Incorrect answer. Please try again.');
+                document.getElementById('resetFavoriteColor').value = '';
+                return;
+            }
+
+            resetVerified = true;
+            document.getElementById('newPasswordGroup').style.display = 'block';
+            document.getElementById('confirmNewPasswordGroup').style.display = 'block';
+            document.getElementById('resetPasswordBtn').textContent = 'Reset Password';
+            document.getElementById('resetPasswordBtn').onclick = resetPassword;
+            showToast('success', 'Verified! Enter your new password');
+        }
+
+        function resetPassword() {
+            const newPassword = document.getElementById('newPassword').value.trim();
+            const confirmPassword = document.getElementById('confirmNewPassword').value.trim();
+
+            if (!newPassword) {
+                showToast('error', 'Please enter a new password');
+                return;
+            }
+
+            if (newPassword.length < 4) {
+                showToast('error', 'Password must be at least 4 characters');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showToast('error', 'Passwords do not match');
+                return;
+            }
+
+            const oldPasswordHash = userAccount.password;
+            userAccount.password = btoa(newPassword);
+            localStorage.setItem('userAccount', JSON.stringify(userAccount));
+
+            // Migrate letters to new password
+            const oldStorageKey = `letters_${oldPasswordHash}`;
+            const newStorageKey = `letters_${userAccount.password}`;
+            const savedLetters = localStorage.getItem(oldStorageKey);
+            if (savedLetters) {
+                localStorage.setItem(newStorageKey, savedLetters);
+                localStorage.removeItem(oldStorageKey);
+            }
+
+            currentPassword = newPassword;
+            
+            closeResetPasswordModal();
+            showToast('success', 'Password reset successfully!');
+        }
+    </script>
+</body>
+</html>
